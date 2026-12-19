@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planiloc – Le planning de vos locations</title>
+<meta name="description" content="Planiloc, l’application iPhone qui remplace vos tableaux Excel : biens, clients et planning de location partagés avec toute l’équipe. Gratuit jusqu’à 3 biens, Premium dès 12,99 € par mois.">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta property="og:title" content="Planiloc – Le planning de vos locations">
+<meta property="og:description" content="Biens, clients et planning de location partagés avec toute l’équipe, sur iPhone.">
+<meta property="og:image" content="img/icon.png">
+<style>
+:root{--bg:#FBF7F3;--ink:#16191F;--sub:#5B6270;--o:#C2410C;--o2:#9A330A;--soft:#FDEBDD;--line:#E9E1D8;--ok:#0F5C55;--okbg:#DDF3EE;--bad:#A61B1B;--badbg:#FCE4E4;--warn:#8A5A00;--warnbg:#FCF1D9;--card:#fff;--dark:#1B1410}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:15px;font-weight:600}
+.nav nav a{text-decoration:none;color:var(--sub)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--o);color:#fff!important;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;font-size:15px;border:2px solid var(--o);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--o2);border-color:var(--o2)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff!important}
+@media(max-width:760px){.nav nav a:not(.btn){display:none}}
+
+.hero{padding:64px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kick{display:inline-block;background:var(--soft);color:var(--o2);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 14px;margin-bottom:20px}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:900}
+h1 em{font-style:normal;color:var(--o)}
+.sub{font-size:clamp(18px,2vw,21px);color:var(--sub);margin:22px 0 28px;max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 20px;text-decoration:none;line-height:1.1}
+.store small{display:block;font-size:11px;opacity:.8}.store b{font-size:19px}
+.reass{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-weight:600;font-size:15px;color:var(--sub)}
+.reass span::before{content:"✓ ";color:var(--ok);font-weight:800}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:40px}}
+
+/* Téléphone dessiné en HTML (aperçu de l'app) */
+.phone{width:300px;margin:0 auto;border:9px solid #111;border-radius:46px;background:#F6F7F9;box-shadow:0 30px 60px rgba(60,30,10,.22);overflow:hidden;position:relative;transform:rotate(2deg)}
+.phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#111;border-radius:14px}
+.scr{padding:44px 14px 14px;font-size:12px}
+.scr .t{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.seg{display:flex;background:#E9EBEF;border-radius:9px;padding:2px;margin-bottom:10px}
+.seg span{flex:1;text-align:center;padding:5px;border-radius:7px;font-weight:600;color:var(--sub)}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.days{display:flex;gap:5px;margin-bottom:10px}
+.days div{flex:1;text-align:center;background:#fff;border-radius:10px;padding:5px 0;border:1px solid #E3E6EB}
+.days div b{display:block;font-size:15px}
+.days div.on{background:var(--o);color:#fff;border-color:var(--o)}
+.row{background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:9px 10px;margin-bottom:7px;display:flex;gap:9px;align-items:center}
+.row .bar{width:4px;align-self:stretch;border-radius:4px}
+.row .tx{flex:1}.row .tx b{display:block;font-size:13px}.row .tx span{color:var(--sub)}
+.chip{font-size:10px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.c-ok{background:var(--okbg);color:var(--ok)}.c-bad{background:var(--badbg);color:var(--bad)}.c-w{background:var(--warnbg);color:var(--warn)}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid #E3E6EB;background:#fff;padding:8px 0 14px;font-size:10px;color:var(--muted,#8A919C)}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs i{display:block;width:18px;height:18px;border-radius:5px;background:#C9CDD4}
+.tabs .on{color:var(--o)}.tabs .on i{background:var(--o)}
+.tabs .plus i{background:var(--o);border-radius:50%;width:24px;height:24px;margin-top:-4px}
+
+.s{padding:84px 0}
+.eye{color:var(--o);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.08;margin:8px 0 14px;font-weight:850}
+.lead{color:var(--sub);font-size:18px;max-width:640px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+.card p{color:var(--sub)}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.vs .card h3{display:flex;align-items:center;gap:8px}
+.vs ul{list-style:none;padding:0;margin-top:10px}.vs li{padding:7px 0;border-top:1px solid var(--line);color:var(--sub)}
+.vs .no li::before{content:"✗ ";color:var(--bad);font-weight:800}.vs .yes li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.vs .yes{border:2px solid var(--o)}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+
+.sectors{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.sectors span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700}
+
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.role{border-radius:18px;padding:20px;color:#fff}
+.role b{font-size:18px;display:block;margin-bottom:4px}
+@media(max-width:760px){.roles{grid-template-columns:1fr}}
+
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+.price{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.price.best{border:2px solid var(--o);position:relative}
+.price.best::before{content:"2 mois offerts";position:absolute;top:-13px;left:24px;background:var(--o);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px}
+.price h3{font-size:18px}
+.price .amt{font-size:44px;font-weight:900;letter-spacing:-.03em;margin:10px 0 0}
+.price .per{color:var(--sub);margin-bottom:16px}
+.price ul{list-style:none;padding:0;margin:0 0 20px;flex:1}.price li{padding:6px 0;color:var(--sub)}.price li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.note{color:var(--sub);font-size:14px;margin-top:18px}
+@media(max-width:900px){.prices{grid-template-columns:1fr}}
+
+.faq{max-width:780px;margin-top:30px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px}
+.faq p{color:var(--sub);margin-top:10px}
+
+.final{background:var(--o);color:#fff;text-align:center;padding:80px 0}
+.final h2{color:#fff}.final p{opacity:.9;font-size:19px;margin-bottom:26px}
+.final .store{background:#fff;color:var(--ink)}
+
+footer{background:var(--dark);color:#d9cfc7;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+footer a{color:#d9cfc7;text-decoration:none}footer a:hover{color:#fff}
+footer .brand{color:#fff;font-size:17px;margin-right:auto}
+footer .brand img{width:28px;height:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><img src="img/icon-192.png" alt="">Planiloc</a>
+<nav><a href="#fonctions">Fonctions</a><a href="#equipe">Équipe</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a class="btn" href="#telecharger">Télécharger</a></nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<div>
+<span class="kick">Pour les loueurs de matériel et de biens</span>
+<h1>Le planning de vos <em>locations</em>.</h1>
+<p class="sub">Planiloc remplace vos tableaux Excel : vos biens, vos clients et toutes vos locations sur un planning partagé avec l’équipe. Un matériel loué est bloqué, impossible de le louer deux fois.</p>
+<div class="cta" id="telecharger">
+<a class="store" href="#telecharger" aria-label="Bientôt sur l’App Store"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.2 5.7c.6-.8 1.1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.3z"/></svg><span><small>Bientôt sur l’</small><b>App Store</b></span></a>
+<a class="btn ghost" href="#tarifs">Voir les tarifs</a>
+</div>
+<div class="reass"><span>Gratuit jusqu’à 3 biens</span><span>Données hébergées en Europe</span><span>Sans engagement</span></div>
+</div>
+<div aria-label="Aperçu de l’écran Planning de Planiloc" role="img">
+<div class="phone"><div class="notch"></div>
+<div class="scr">
+<div class="t">Planning</div>
+<div class="seg"><span class="on">Jour</span><span>Mois</span></div>
+<div class="days"><div>Lun<b>15</b></div><div>Mar<b>16</b></div><div class="on">Mer<b>17</b></div><div>Jeu<b>18</b></div><div>Ven<b>19</b></div></div>
+<div class="row"><div class="bar" style="background:#C2410C"></div><div class="tx"><b>Chapiteau 6×12 m</b><span>Mairie de Vannes · Léa</span></div><span class="chip c-bad">Loué</span></div>
+<div class="row"><div class="bar" style="background:#0F5C55"></div><div class="tx"><b>Tables pliantes ×40</b><span>Mariage Martin · Thomas</span></div><span class="chip c-w">25 / 60</span></div>
+<div class="row"><div class="bar" style="background:#3B5BA9"></div><div class="tx"><b>Utilitaire 12 m³</b><span>SARL Dupuis · Léa</span></div><span class="chip c-bad">Loué</span></div>
+<div class="row"><div class="bar" style="background:#8A5A00"></div><div class="tx"><b>Sono 2 000 W</b><span>Disponible</span></div><span class="chip c-ok">Libre</span></div>
+<div class="row"><div class="bar" style="background:#6B4FA0"></div><div class="tx"><b>Studio Port-Haliguen</b><span>Retour prévu demain</span></div><span class="chip c-w">Retour</span></div>
+</div>
+<div class="tabs"><span><i></i>Accueil</span><span class="on"><i></i>Planning</span><span class="plus"><i></i>Louer</span><span><i></i>Biens</span><span><i></i>Équipe</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="s band" id="fonctions"><div class="wrap">
+<p class="eye">Fonctions</p>
+<h2>Tout ce qu’il faut. Rien de plus.</h2>
+<p class="lead">Pensé pour les petites entreprises de location qui gèrent tout à la main ou dans un tableur.</p>
+<div class="grid3">
+<div class="card"><div class="ic">📅</div><h3>Planning commun</h3><p>Vue par jour ou par mois, une couleur par salarié. Chaque modification apparaît en direct chez toute l’équipe.</p></div>
+<div class="card"><div class="ic">🔒</div><h3>Zéro double réservation</h3><p>Un bien loué ou en maintenance est bloqué. Pour le matériel en stock, Planiloc vérifie les quantités jour par jour.</p></div>
+<div class="card"><div class="ic">🛒</div><h3>Locations multi-matériels</h3><p>Plusieurs biens et quantités dans une même location, avec les mêmes dates et le même client. Prolonger, rendre ou annuler en un geste.</p></div>
+<div class="card"><div class="ic">📦</div><h3>Catalogue de biens</h3><p>Photos, références, catégories et sous-catégories, prix par jour, semaine ou mois. Mise en maintenance en un geste.</p></div>
+<div class="card"><div class="ic">👥</div><h3>Fiches clients</h3><p>Particuliers ou professionnels (SIRET), coordonnées et historique des locations de chaque client.</p></div>
+<div class="card"><div class="ic">📈</div><h3>Statistiques</h3><p>Chiffre d’affaires indicatif, taux d’occupation, panier moyen et meilleurs clients, par bien ou au global.</p></div>
+</div>
+</div></section>
+
+<section class="s"><div class="wrap">
+<p class="eye">Pourquoi Planiloc</p>
+<h2>Le tableur, c’est fini.</h2>
+<div class="vs">
+<div class="card no"><h3>Avec un tableur</h3><ul><li>Un seul fichier, ouvert par une seule personne à la fois</li><li>Deux salariés louent le même chapiteau le même week-end</li><li>Impossible à lire sur un téléphone, sur le terrain</li><li>Les stocks se recomptent à la main</li></ul></div>
+<div class="card yes"><h3>Avec Planiloc</h3><ul><li>Toute l’équipe sur le même planning, en temps réel</li><li>Une location en conflit est refusée automatiquement</li><li>Conçu pour l’iPhone, dans la poche de chacun</li><li>Les quantités disponibles se calculent seules</li></ul></div>
+</div>
+<p class="lead" style="margin-top:40px"><strong style="color:var(--ink)">Un seul outil, plusieurs métiers.</strong> Planiloc s’adapte à ce que vous louez :</p>
+<div class="sectors"><span>🎪 Événementiel (chapiteaux, mobilier, sono)</span><span>🏠 Immobilier (studios, gîtes, salles)</span><span>🚐 Véhicules (utilitaires, voitures, remorques)</span><span>🛠️ Matériel (outillage, BTP)</span></div>
+</div></section>
+
+<section class="s band" id="equipe"><div class="wrap">
+<p class="eye">Équipe</p>
+<h2>Chacun son rôle.</h2>
+<p class="lead">Invitez vos salariés par e-mail : ils rejoignent votre entreprise dès qu’ils créent leur compte. Vous pouvez même gérer plusieurs entreprises avec un seul compte.</p>
+<div class="roles">
+<div class="role" style="background:#C2410C"><b>Administrateur</b>Tout, y compris l’équipe, le compte entreprise et l’abonnement.</div>
+<div class="role" style="background:#0F5C55"><b>Gestionnaire</b>Ajoute des biens et des clients, crée et modifie les locations.</div>
+<div class="role" style="background:#4A505C"><b>Consultation</b>Voit tout le planning, sans rien pouvoir modifier.</div>
+</div>
+</div></section>
+
+<section class="s" id="tarifs"><div class="wrap">
+<p class="eye">Tarifs</p>
+<h2>Un prix de PME.</h2>
+<p class="lead">Commencez gratuitement. Passez à Premium quand votre équipe et votre parc grandissent. Un seul abonnement pour toute l’entreprise.</p>
+<div class="prices">
+<div class="price"><h3>Gratuit</h3><p class="amt">0 €</p><p class="per">pour toujours</p><ul><li>3 biens</li><li>1 utilisateur</li><li>Planning, clients, statistiques</li></ul><a class="btn ghost" href="#telecharger">Commencer</a></div>
+<div class="price"><h3>Premium mensuel</h3><p class="amt">12,99 €</p><p class="per">par mois, sans engagement</p><ul><li>Jusqu’à 100 biens</li><li>Jusqu’à 10 utilisateurs</li><li>Rôles et planning partagé</li><li>Résiliable à tout moment</li></ul><a class="btn ghost" href="#telecharger">Choisir</a></div>
+<div class="price best"><h3>Premium annuel</h3><p class="amt">129 €</p><p class="per">par an, soit 10,75 € par mois</p><ul><li>Jusqu’à 100 biens</li><li>Jusqu’à 10 utilisateurs</li><li>Rôles et planning partagé</li><li>2 mois offerts</li></ul><a class="btn" href="#telecharger">Choisir</a></div>
+</div>
+<p class="note">Prix TTC. L’abonnement se souscrit dans l’application via votre identifiant Apple et se renouvelle automatiquement, sauf résiliation au moins 24 h avant la fin de la période. Voir les <a href="cgu.html">conditions d’utilisation et de vente</a>.</p>
+</div></section>
+
+<section class="s band" id="faq"><div class="wrap">
+<p class="eye">FAQ</p>
+<h2>Questions fréquentes.</h2>
+<div class="faq">
+<details><summary>Planiloc fonctionne-t-il sur Android ou sur ordinateur ?</summary><p>Pour l’instant, Planiloc est disponible sur iPhone. D’autres plateformes viendront ensuite.</p></details>
+<details><summary>Planiloc fait-il les devis et les factures ?</summary><p>Non. Planiloc est un outil de planning et de suivi interne. Les prix servent d’indication et aux statistiques ; votre facturation reste dans votre logiciel habituel.</p></details>
+<details><summary>Que se passe-t-il si j’arrête Premium ?</summary><p>Vos données sont conservées et restent consultables et modifiables. Vous ne pouvez simplement plus ajouter de bien ou d’utilisateur au-delà des limites de l’offre gratuite.</p></details>
+<details><summary>Qui peut voir mes données ?</summary><p>Uniquement les membres de votre entreprise, selon leur rôle. Les données sont hébergées dans l’Union européenne, sans publicité ni traceur. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p></details>
+<details><summary>Puis-je gérer plusieurs sociétés ?</summary><p>Oui : un même compte peut appartenir à plusieurs entreprises et passer de l’une à l’autre en un geste. Chaque entreprise a sa propre offre.</p></details>
+<details><summary>Comment vous contacter ?</summary><p>Par e-mail, depuis la page <a href="support.html">Aide et contact</a>.</p></details>
+</div>
+</div></section>
+
+<section class="final"><div class="wrap">
+<h2>Votre planning vous attend.</h2>
+<p>Gratuit pour démarrer, sans carte bancaire.</p>
+<a class="store" href="#telecharger"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.2 5.7c.6-.8 1.1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.3z"/></svg><span><small>Bientôt sur l’</small><b>App Store</b></span></a>
+</div></section>
+
+<footer><div class="wrap">
+<a class="brand" href="#top"><img src="img/icon-192.png" alt="">Planiloc</a>
+<a href="support.html">Aide et contact</a><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">Conditions d’utilisation et de vente</a><a href="mentions-legales.html">Mentions légales</a><span>© 2026 Planiloc</span>
+</div></footer>
+</body>
+</html>
